@@ -1,0 +1,15 @@
+/* Bottom banner slot for toss-ads.js. Adjust colours to your game.
+ * The slot includes the bottom safe area, so the game area only needs
+ *   bottom: max(<safe-area-bottom>, var(--toss-banner-h, 0px))
+ */
+#toss-banner-slot {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 2147483000;
+  display: none; box-sizing: border-box;
+  height: calc(96px + env(safe-area-inset-bottom, 0px));
+  padding: 8px max(8px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 8px) max(8px, env(safe-area-inset-left, 0px));
+  background: #111;
+}
+#toss-banner-slot.on { display: block; }
+/* `hidden` loses to an inline display value — never rely on it for this slot. */
+#toss-banner-slot[hidden] { display: none !important; }
+#toss-banner-slot .toss-banner-slot-inner { max-width: 520px; height: 80px; margin: 0 auto; border-radius: 10px; overflow: hidden; }
